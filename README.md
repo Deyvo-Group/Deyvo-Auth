@@ -54,13 +54,22 @@ De package gebruikt geen SMS als standaard. WebAuthn/passkeys kunnen later als e
 
 ## Views
 
-Publieke auth-views renderen standaard in `layout.app` met section `content`, zodat host header/footer zichtbaar blijven. Configureer dit via:
+Publieke auth-views renderen standaard in een standalone package-layout. Daardoor verschijnen login, password reset en MFA setup niet binnen de normale website-header en footer.
+
+Een host kan expliciet kiezen om auth-views toch in de website-layout te tonen:
 
 ~~~php
 'views' => [
     'public_layout' => 'layout.app',
     'public_layout_section' => 'content',
 ],
+~~~
+
+Of via `.env`:
+
+~~~env
+DEYVO_AUTH_PUBLIC_LAYOUT=layout.app
+DEYVO_AUTH_PUBLIC_LAYOUT_SECTION=content
 ~~~
 
 Dashboard security gebruikt `deyvo::dashboard.layout` wanneer `deyvo/core` aanwezig is en valt anders terug op een minimale package-layout.

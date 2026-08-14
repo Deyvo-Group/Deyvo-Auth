@@ -84,6 +84,10 @@ final class AuthPackageTest extends TestCase
 
         $setup = $this->get('/auth/mfa/setup')->assertOk();
         $secret = $setup->viewData('secret');
+        $setup->assertSee('<svg', false)
+            ->assertSee('QR-code voor authenticator-app')
+            ->assertDontSee($secret, false)
+            ->assertDontSee('otpauth://', false);
         $code = app(Totp::class)->code($secret, intdiv(time(), 30));
 
         $created = $this->post('/auth/mfa/setup', [
@@ -136,8 +140,21 @@ final class AuthPackageTest extends TestCase
             ->assertRedirect(route('deyvo.auth.mfa.setup.show'));
     }
 
-    public function test_public_auth_views_render_inside_host_layout(): void
+    public function test_public_auth_views_use_standalone_layout_by_default(): void
     {
+        $this->app['view']->addLocation(__DIR__.'/Fixtures/views');
+
+        $this->get('/auth/login')
+            ->assertOk()
+            ->assertDontSee('Host website header')
+            ->assertSee('Inloggen')
+            ->assertDontSee('Host website footer');
+    }
+
+    public function test_public_auth_views_can_opt_into_host_layout(): void
+    {
+        config()->set('deyvo-auth.views.public_layout', 'layout.app');
+        config()->set('deyvo-auth.views.public_layout_section', 'content');
         $this->app['view']->addLocation(__DIR__.'/Fixtures/views');
 
         $this->get('/auth/login')
