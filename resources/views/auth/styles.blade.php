@@ -12,4 +12,6 @@
     [data-deyvo-auth-status] { margin-bottom: 1rem; border: 1px solid #bbf7d0; border-radius: .375rem; background: #f0fdf4; padding: .75rem; color: #166534; }
     [data-deyvo-auth-list] { display: grid; gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
     [data-deyvo-auth-code] { border: 1px solid #d1d5db; border-radius: .375rem; background: #f9fafb; padding: .5rem .65rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    [data-deyvo-auth-qr] { display: flex; justify-content: center; margin: 1.25rem 0; border: 1px solid #e5e7eb; border-radius: .5rem; background: #fff; padding: 1rem; }
+    [data-deyvo-auth-qr] svg { display: block; width: min(100%, 15rem); height: auto; }
 </style>

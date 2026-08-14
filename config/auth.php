@@ -23,7 +23,7 @@ return [
     ],
 
     'views' => [
-        'public_layout' => env('DEYVO_AUTH_PUBLIC_LAYOUT', 'layout.app'),
+        'public_layout' => env('DEYVO_AUTH_PUBLIC_LAYOUT', ''),
         'public_layout_section' => env('DEYVO_AUTH_PUBLIC_LAYOUT_SECTION', 'content'),
     ],
 

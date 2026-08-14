@@ -13,7 +13,7 @@ trait RendersAuthViews
      */
     protected function authView(string $view, array $data = [], string $title = 'Auth'): View
     {
-        $layout = (string) config('deyvo-auth.views.public_layout', 'layout.app');
+        $layout = (string) config('deyvo-auth.views.public_layout', '');
         $section = (string) config('deyvo-auth.views.public_layout_section', 'content');
 
         if ($layout !== '' && $section !== '' && view()->exists($layout)) {

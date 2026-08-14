@@ -7,6 +7,7 @@ namespace Deyvo\Auth\Http\Controllers\Auth;
 use Deyvo\Auth\Models\MfaFactor;
 use Deyvo\Auth\Support\AuthAuditLogger;
 use Deyvo\Auth\Support\MfaManager;
+use Deyvo\Auth\Support\QrCodeRenderer;
 use Deyvo\Auth\Support\RendersAuthViews;
 use Deyvo\Auth\Support\RecoveryCodeManager;
 use Deyvo\Auth\Support\Totp;
@@ -26,6 +27,7 @@ final class TotpSetupController extends Controller
         private AuthAuditLogger $audit,
         private MfaManager $mfa,
         private RecoveryCodeManager $recoveryCodes,
+        private QrCodeRenderer $qrCodes,
         private Totp $totp,
         private UserModelResolver $users,
     ) {
@@ -45,14 +47,16 @@ final class TotpSetupController extends Controller
             $request->session()->put('deyvo_auth.pending_totp_secret', $secret);
         }
 
+        $totpUri = $this->totp->uri(
+            (string) config('deyvo-auth.mfa.issuer', config('app.name', 'Deyvo')),
+            $this->users->identifierValue($user) ?? $this->users->label($user),
+            $secret,
+        );
+
         return $this->authView('deyvo-auth::auth.mfa-setup', [
             'alreadyEnabled' => $this->mfa->userHasMfa($user),
+            'qrCode' => $this->qrCodes->svg($totpUri),
             'secret' => $secret,
-            'totpUri' => $this->totp->uri(
-                (string) config('deyvo-auth.mfa.issuer', config('app.name', 'Deyvo')),
-                $this->users->identifierValue($user) ?? $this->users->label($user),
-                $secret,
-            ),
         ], 'MFA instellen');
     }
 

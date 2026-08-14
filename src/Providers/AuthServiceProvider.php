@@ -10,6 +10,7 @@ use Deyvo\Auth\Http\Middleware\EnforceSessionTimeouts;
 use Deyvo\Auth\Support\AuthAuditLogger;
 use Deyvo\Auth\Support\MfaManager;
 use Deyvo\Auth\Support\PasswordPolicy;
+use Deyvo\Auth\Support\QrCodeRenderer;
 use Deyvo\Auth\Support\RecoveryCodeManager;
 use Deyvo\Auth\Support\Totp;
 use Deyvo\Auth\Support\UserModelResolver;
@@ -25,6 +26,7 @@ final class AuthServiceProvider extends ServiceProvider
         $this->app->singleton(AuthAuditLogger::class);
         $this->app->singleton(MfaManager::class);
         $this->app->singleton(PasswordPolicy::class);
+        $this->app->singleton(QrCodeRenderer::class);
         $this->app->singleton(RecoveryCodeManager::class);
         $this->app->singleton(Totp::class);
         $this->app->singleton(UserModelResolver::class);

@@ -1,10 +1,9 @@
     <h1>MFA instellen</h1>
-    <p data-deyvo-auth-muted>Voeg deze sleutel toe aan je authenticator-app en bevestig daarna een code.</p>
+    <p data-deyvo-auth-muted>Scan de QR-code met je authenticator-app en vul daarna de zescijferige code in.</p>
 
-    <ul data-deyvo-auth-list>
-        <li data-deyvo-auth-code>{{ $secret }}</li>
-        <li data-deyvo-auth-code>{{ $totpUri }}</li>
-    </ul>
+    <div data-deyvo-auth-qr>
+        {{ $qrCode }}
+    </div>
 
     <form method="POST" action="{{ route('deyvo.auth.mfa.setup.store') }}">
         @csrf
