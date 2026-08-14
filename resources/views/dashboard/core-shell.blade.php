@@ -1,3 +1,3 @@
-<x-deyvo::dashboard.layout :title="$title">
+@component('deyvo::dashboard.layout', ['title' => $title])
     @include($view, $viewData)
-</x-deyvo::dashboard.layout>
+@endcomponent

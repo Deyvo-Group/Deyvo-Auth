@@ -170,6 +170,18 @@ final class AuthPackageTest extends TestCase
         self::assertContains('auth.password_changed', array_column(TestAuditLogger::$records, 'event'));
     }
 
+    public function test_security_dashboard_uses_core_layout_view_when_available(): void
+    {
+        $this->app['view']->addNamespace('deyvo', __DIR__.'/Fixtures/deyvo/views');
+        $user = $this->user();
+
+        $this->actingAs($user)
+            ->get('/dashboard/security')
+            ->assertOk()
+            ->assertSee('data-core-dashboard-layout', false)
+            ->assertSee('Accountbeveiliging');
+    }
+
     public function test_expected_routes_are_registered(): void
     {
         self::assertTrue(Route::has('login'));
