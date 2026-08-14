@@ -1,0 +1,47 @@
+{
+  "name": "deyvo/auth",
+  "description": "Auth package for Deyvo Laravel applications",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "illuminate/auth": "^12.0",
+    "illuminate/contracts": "^12.0",
+    "illuminate/database": "^12.0",
+    "illuminate/encryption": "^12.0",
+    "illuminate/hashing": "^12.0",
+    "illuminate/http": "^12.0",
+    "illuminate/notifications": "^12.0",
+    "illuminate/routing": "^12.0",
+    "illuminate/session": "^12.0",
+    "illuminate/support": "^12.0",
+    "illuminate/validation": "^12.0",
+    "illuminate/view": "^12.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Deyvo\\Auth\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Deyvo\\Auth\\Tests\\": "tests/",
+      "Deyvo\\Auth\\Tests\\Fixtures\\": "tests/Fixtures/"
+    }
+  },
+  "require-dev": {
+    "orchestra/testbench": "^10.11"
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Deyvo\\Auth\\Providers\\AuthServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
